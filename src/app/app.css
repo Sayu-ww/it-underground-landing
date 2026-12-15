@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+@property --color-gradient-background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-gradient-primary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@theme inline {
+  /* Font families */
+
+  --font-sf-pro: 'SF Pro', var(--font-sans);
+}
+
+@theme {
+  /* Font sizes */
+
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.4;
+
+  --text-3_25xl: 2rem;
+  --text-3_25xl--line-height: 1.125;
+
+  --text-4_5xl: 2.75rem;
+  --text-4_5xl--line-height: 1;
+
+  --text-6_25xl: 4rem;
+  --text-6_25xl--line-height: 1;
+
+  /* Tracking */
+
+  --tracking-slight: 0.01em;
+
+  /* Colors */
+
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-gray-200: #e6e6e6;
+
+  --color-teal-blue-100: #d0e5ef;
+  --color-teal-blue-400: #386984;
+
+  --color-ubc-blue-400: #4d6f9b;
+  --color-ubc-blue-500: #385274;
+  --color-ubc-blue-700: #133862;
+
+  --color-glaucous-50: #f5f7ff;
+  --color-glaucous-75: #f0f3ff;
+  --color-glaucous-100: #ebefff;
+  --color-glaucous-200: #bec5ef;
+  --color-glaucous-300: #808cc1;
+  --color-glaucous-400: #6c7ab7;
+
+  --color-opal: #9ec2c7;
+
+  --color-baby-blue: #99c8ff;
+
+  --color-yellow-crayola: #faf284;
+
+  --color-bright-lilac: #ce84fa;
+
+  --color-gradient-background: transparent;
+  --color-gradient-primary: transparent;
+
+  /* Images */
+
+  --image-body: url('/assets/images/background.svg');
+
+  --image-banner: url('/assets/images/banner.webp');
+  --image-banner--mobile: url('/assets/images/banner-mobile.svg');
+  --image-banner-not-found: url('/assets/images/banner-not-found.webp');
+
+  --image-banner-print: url('/assets/images/banner-print.svg');
+
+	--image-case-card-mock: url('/assets/images/mock-card-item.svg');
+
+  /* List item marker images */
+
+  --list-image-flag: url('/assets/icons/li-marker-flag.svg');
+
+  /* Grid templates */
+
+  --grid-template-rows-page-layout: 1fr auto;
+
+  /* Border radius */
+
+  --radius-2_5xl: 1.25rem;
+  --radius-5xl: 2.5rem;
+
+  /* Shadows */
+
+  --outline-shadow-lg: 0px 0px 16px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+}
+
+@utility bg-gradient-card-lg {
+  --color-gradient-background: var(--color-white);
+  --color-gradient-primary: color-mix(in srgb, var(--color-glaucous-200) 25%, transparent);
+
+  background-image:
+    radial-gradient(circle at top left, var(--color-gradient-primary), transparent 30%),
+    radial-gradient(circle at bottom right, var(--color-gradient-primary), transparent 30%),
+    radial-gradient(var(--color-gradient-background), var(--color-gradient-background));
+}
+
+@utility bg-gradient-card-sm {
+  --color-gradient-background: var(--color-white);
+  --color-gradient-primary: color-mix(in srgb, var(--color-glaucous-200) 25%, transparent);
+
+  background-image:
+    radial-gradient(circle at top right, var(--color-gradient-primary), transparent 30%),
+    radial-gradient(circle at bottom left, var(--color-gradient-primary), transparent 30%),
+    radial-gradient(var(--color-gradient-background), var(--color-gradient-background));
+}
+
+@utility gradient-teal-blue-400 {
+  --color-gradient-background: var(--color-teal-blue-400);
+  --color-gradient-primary: color-mix(in srgb, var(--color-white) 20%, transparent);
+}
+
+@utility gradient-ubc-blue-400 {
+  --color-gradient-background: var(--color-ubc-blue-400);
+  --color-gradient-primary: color-mix(in srgb, var(--color-white) 20%, transparent);
+}
+
+@utility gradient-glaucous-400 {
+  --color-gradient-background: var(--color-glaucous-400);
+  --color-gradient-primary: color-mix(in srgb, var(--color-white) 20%, transparent);
+}
+
+@utility transition-gradient {
+  transition-property: --color-gradient-background, --color-gradient-primary;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+
+@utility bg-image-* {
+  background-image: --value(--image-*);
+  background-repeat: no-repeat;
+
+  @media screen and (max-width: 768px) {
+    background-image: --value(--image- * --mobile, --image- *);
+  }
+}
+
+@utility list-image-* {
+  list-style-image: --value(--list-image-*);
+}
+
+@utility flex-w-* {
+  flex-basis: --spacing(--value(number, [number]));
+  flex-basis: --value([number], [percentage]);
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+@utility flex-size-* {
+  height: --spacing(--value(number, [number]));
+  height: --value([number], [percentage]);
+  flex-basis: --spacing(--value(number, [number]));
+  flex-basis: --value([number], [percentage]);
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+@utility flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
+@utility auto-rows-* {
+  grid-auto-rows: --spacing(--value(number));
+}
+
+@utility outline-shadow-* {
+  box-shadow: --value(--outline-shadow-*);
+}
+
+@utility scroll-hidden {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+}
+
+html {
+  font-size: 1vw;
+  background-color: var(--color-ubc-blue-500);
+  scroll-behavior: smooth;
+}
+
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 5vw;
+  }
+}
+
+body {
+  @apply font-sf-pro tracking-slight md:bg-image-body bg-glaucous-75;
+}
+
+@media screen and (min-width: 769px) {
+  body {
+    background-repeat: repeat-y;
+    background-position: cen0ter ;
+    background-size: 100% auto;
+  }
+}
